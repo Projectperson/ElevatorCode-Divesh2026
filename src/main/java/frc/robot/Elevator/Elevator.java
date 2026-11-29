@@ -20,7 +20,7 @@ public class Elevator extends SubsystemBase{
     }
 
    public Command setPositionCommand(double height){
-       return runOnce(() -> io.setVoltage(height));
+       return runOnce(() -> io.setPosition(height));
    }
 
    public Command setVoltageCommand(double volts){

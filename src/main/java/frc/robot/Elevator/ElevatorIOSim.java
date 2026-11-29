@@ -29,6 +29,13 @@ public class ElevatorIOSim implements ElevatorIO{
    this.elevatorSim = new ElevatorSim(LinearSystemId.createElevatorSystem(DCMotor.getNEO(2),Pounds.of(5).in(Kilograms),ElevatorConstants.radiusMeters,ElevatorConstants.gearing), DCMotor.getNEO(2), ElevatorConstants.minHeightMeters, ElevatorConstants.maxHeightMeters, true, ElevatorConstants.minHeightMeters);
 
 }
+
+@Override
+public void setVoltage(double volts) {
+  this.volts = MathUtil.clamp(volts, -12.0, 12.0);
+  this.isPID = false;
+}
+
 @Override
 public void updateInputs(ElevatorIOInputs inputs) {
    lastVelocity = curVelocity;
@@ -61,13 +68,6 @@ public void updateInputs(ElevatorIOInputs inputs) {
   
   inputs.position = Units.Meters.of(elevatorSim.getPositionMeters());
 
-}
-
-
-@Override
-public void setVoltage(double volts) {
-  this.volts = MathUtil.clamp(volts, -12.0, 12.0);
-  this.isPID = false;
 }
 
 @Override

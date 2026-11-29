@@ -18,7 +18,10 @@ public class RobotContainer {
     configureBindings();
   }
 
-  private void configureBindings() {}
+  private void configureBindings() {
+    xbox.y().whileTrue(elevator.setPositionCommand(3.1)).onFalse(elevator.setPositionCommand(0.0));
+    xbox.a().whileTrue(elevator.setVoltageCommand(4.0)).onFalse(elevator.stop());
+  }
 
   public Command getAutonomousCommand() {
     return Commands.print("No autonomous command configured");
