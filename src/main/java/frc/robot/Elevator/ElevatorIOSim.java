@@ -25,27 +25,28 @@ public class ElevatorIOSim implements ElevatorIO{
 
  public ElevatorIOSim() {
    this.controller = new ProfiledPIDController(ElevatorConstants.kP, ElevatorConstants.kI, ElevatorConstants.kD, new TrapezoidProfile.Constraints(ElevatorConstants.maxVelocity, ElevatorConstants.maxAcceleration));   
-   this.controller.setTolerance(0.01);
    this.elevatorSim = new ElevatorSim(LinearSystemId.createElevatorSystem(DCMotor.getNEO(2),Pounds.of(5).in(Kilograms),ElevatorConstants.radiusMeters,ElevatorConstants.gearing), DCMotor.getNEO(2), ElevatorConstants.minHeightMeters, ElevatorConstants.maxHeightMeters, true, ElevatorConstants.minHeightMeters);
 
 }
 
 @Override
-public void setVoltage(double volts) {
-  this.volts = MathUtil.clamp(volts, -12.0, 12.0);
+public void setVoltage(double voltage) {
+  this.volts = MathUtil.clamp(voltage, -12.0, 12.0);
   this.isPID = false;
 }
 
 @Override
 public void updateInputs(ElevatorIOInputs inputs) {
    lastVelocity = curVelocity;
-   elevatorSim.update(REFRESH);
+    elevatorSim.update(REFRESH);
    curVelocity = elevatorSim.getVelocityMetersPerSecond();
+   
    if (isPID) {
       volts = MathUtil.clamp(controller.calculate(elevatorSim.getPositionMeters()), -12.0, 12.0);
    } else {
-      this.controller.reset(0.0);
+      this.controller.reset(elevatorSim.getPositionMeters(), elevatorSim.getVelocityMetersPerSecond());
    }
+   elevatorSim.setInputVoltage(volts);
       
   inputs.velocityL = Units.RadiansPerSecond.of(elevatorSim.getVelocityMetersPerSecond() / ElevatorConstants.radiusMeters);
   inputs.velocityR = Units.RadiansPerSecond.of(elevatorSim.getVelocityMetersPerSecond() / ElevatorConstants.radiusMeters);
@@ -63,8 +64,6 @@ public void updateInputs(ElevatorIOInputs inputs) {
 
   inputs.connectedL = true;
   inputs.connectedR = true;
-
-  elevatorSim.setInputVoltage(volts);
   
   inputs.position = Units.Meters.of(elevatorSim.getPositionMeters());
 
@@ -72,7 +71,7 @@ public void updateInputs(ElevatorIOInputs inputs) {
 
 @Override
 public void setPosition(double setpoint){
-  this.setpoint = setpoint;
+  this.setpoint = MathUtil.clamp(setpoint, ElevatorConstants.minHeightMeters, ElevatorConstants.maxHeightMeters);
   this.isPID = true;
   controller.setGoal(setpoint);
 }
