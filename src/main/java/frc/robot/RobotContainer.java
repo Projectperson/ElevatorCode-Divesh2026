@@ -4,23 +4,26 @@
 
 package frc.robot;
 
+
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import frc.robot.Elevator.Elevator;
-import frc.robot.Elevator.ElevatorIOSim;
+import frc.robot.Elevator.ElevatorIOSparkmax;
+
 
 public class RobotContainer {
   private final Elevator elevator;
   private CommandXboxController xbox = new CommandXboxController(0);
+
   public RobotContainer() {
-    elevator = new Elevator(new ElevatorIOSim());
+    elevator = new Elevator(new ElevatorIOSparkmax());
     configureBindings();
   }
 
+
   private void configureBindings() {
-    xbox.a().whileTrue(elevator.setPositionCommand(4.0)).onFalse(elevator.setPositionCommand(0.0));
-    xbox.y().whileTrue(elevator.setVoltageCommand(3.0)).onFalse(elevator.stop());
+    xbox.b().whileTrue(elevator.setPositionCommand(0.6)).onFalse(elevator.setPositionCommand(0.0));
   }
 
   public Command getAutonomousCommand() {

@@ -40,16 +40,17 @@ public void updateInputs(ElevatorIOInputs inputs) {
    lastVelocity = curVelocity;
     elevatorSim.update(REFRESH);
    curVelocity = elevatorSim.getVelocityMetersPerSecond();
-   
+
    if (isPID) {
       volts = MathUtil.clamp(controller.calculate(elevatorSim.getPositionMeters()), -12.0, 12.0);
    } else {
       this.controller.reset(elevatorSim.getPositionMeters(), elevatorSim.getVelocityMetersPerSecond());
    }
    elevatorSim.setInputVoltage(volts);
+
+  inputs.setpoint = this.setpoint; 
       
-  inputs.velocityL = Units.RadiansPerSecond.of(elevatorSim.getVelocityMetersPerSecond() / ElevatorConstants.radiusMeters);
-  inputs.velocityR = Units.RadiansPerSecond.of(elevatorSim.getVelocityMetersPerSecond() / ElevatorConstants.radiusMeters);
+  inputs.velocity = Units.RadiansPerSecond.of(elevatorSim.getVelocityMetersPerSecond() / ElevatorConstants.radiusMeters);
 
   inputs.statorCurrentR = Units.Amps.of(elevatorSim.getCurrentDrawAmps());
   inputs.statorCurrentL = Units.Amps.of(elevatorSim.getCurrentDrawAmps());

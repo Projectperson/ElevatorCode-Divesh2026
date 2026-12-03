@@ -23,19 +23,19 @@ public interface ElevatorIO {
   public class ElevatorIOInputs {
      public double setpoint = 0.0;
      public Distance position = Meters.zero();
+     public AngularVelocity velocity = RadiansPerSecond.zero();
+     public AngularAcceleration acceleration = RadiansPerSecondPerSecond.zero();
+
 
      public boolean connectedL = false;
      public Voltage voltageL = Volts.zero();
-     public AngularVelocity velocityL = RadiansPerSecond.zero();
      public Temperature tempL = Celsius.zero();
-     public AngularAcceleration acceleration = RadiansPerSecondPerSecond.zero();
      public Current supplyCurrentL = Amps.zero();
      public Current statorCurrentL = Amps.zero();
     
 
      public boolean connectedR = false;
      public Voltage voltageR = Volts.zero();
-     public AngularVelocity velocityR = RadiansPerSecond.zero();
      public Temperature tempR = Celsius.zero();
      public Current supplyCurrentR = Amps.zero();
      public Current statorCurrentR = Amps.zero();
