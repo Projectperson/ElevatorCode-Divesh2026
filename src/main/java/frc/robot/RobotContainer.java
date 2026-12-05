@@ -23,7 +23,7 @@ public class RobotContainer {
 
 
   private void configureBindings() {
-    xbox.b().whileTrue(elevator.setPositionCommand(0.6)).onFalse(elevator.setPositionCommand(0.0));
+    xbox.b().whileTrue(elevator.setPositionCommand(1.2)).onFalse(elevator.setPositionCommand(0.0));
   }
 
   public Command getAutonomousCommand() {

@@ -10,7 +10,7 @@ public class ElevatorConstants {
     public static double maxVelocity = 20;
     public static double kD = 0.0;
     public static double kI = 0.0;
-    public static double kP = 1.0;
+    public static double kP = 1.28;
     public static final double positionConversionFactor = radiusMeters * 2 * Math.PI / gearing;
 
 

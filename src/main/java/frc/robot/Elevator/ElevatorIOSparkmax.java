@@ -39,13 +39,15 @@ public ElevatorIOSparkmax(){
     this.rightMotor = new SparkMax(12, MotorType.kBrushless);
     this.Config = new SparkMaxConfig();
 
+    Config.closedLoop.pid(ElevatorConstants.kP,ElevatorConstants.kI,ElevatorConstants.kD);
+    Config.closedLoop.feedbackSensor(FeedbackSensor.kPrimaryEncoder);
+
     Config.idleMode(IdleMode.kCoast).inverted(false).voltageCompensation(12).smartCurrentLimit(95);
     Config.encoder.positionConversionFactor(ElevatorConstants.positionConversionFactor).velocityConversionFactor(ElevatorConstants.positionConversionFactor / 60);
-    Config.closedLoop.feedbackSensor(FeedbackSensor.kPrimaryEncoder);
+    
     leftMotor.configure(Config, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
-
-
     rightMotor.configure(Config.follow(leftMotor,true), ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
+
     this.controller = leftMotor.getClosedLoopController();
     this.encoder = leftMotor.getEncoder();
     this.encoder.setPosition(0.0);
@@ -68,8 +70,6 @@ inputs.voltageL = Volts.of(leftMotor.getBusVoltage());
 inputs.position = Meters.of(encoder.getPosition());
 inputs.velocity = RadiansPerSecond.of(encoder.getVelocity());
 
-inputs.setpoint = this.setpoint;
-
 double currentTime = Timer.getFPGATimestamp(); 
 double deltaTime = currentTime - prevTime;
 inputs.acceleration = RadiansPerSecondPerSecond.of((encoder.getVelocity() - lastVelocity));
@@ -91,13 +91,7 @@ public void setVoltage(double volts) {
 public void setPosition(double setpoint){
  this.setpoint = setpoint;
  controller.setSetpoint(setpoint, ControlType.kPosition);
- 
-}
 
-public void resetValues() {
-    Config.closedLoop.pid(ElevatorConstants.kP,ElevatorConstants.kI,ElevatorConstants.kD);
-    Config.disableFollowerMode();
-    rightMotor.configure(Config, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
 }
 
 
